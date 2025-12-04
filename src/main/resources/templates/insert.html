@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Record</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border: 1px solid #3498db;
+        }
+
+        .rating-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .rating-group label {
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #3498db;
+            color: #fff;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #217dbb;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Add Record</h1>
+
+        <form action="/insert" method="post">
+            <input type="text" name="name" placeholder="Enter Movie Name" required>
+            <input type="text" name="description" placeholder="Enter Movie Description" required>
+            <input type="text" name="imageLink" placeholder="Enter Movie Image Link" required>
+            <input type="text" name="trailerLink" placeholder="Enter Movie Trailer Link" required>
+            <input type="text" name="genre" placeholder="Enter Movie Genre" required>
+
+            <div class="rating-group">
+                <label>Rating:</label><br>
+                <label><input type="radio" name="rating" value="1"> 1</label>
+                <label><input type="radio" name="rating" value="2"> 2</label>
+                <label><input type="radio" name="rating" value="3"> 3</label>
+                <label><input type="radio" name="rating" value="4"> 4</label>
+                <label><input type="radio" name="rating" value="5"> 5</label>
+            </div>
+
+            <button type="submit">Add Movie</button>
+        </form>
+    </div>
+</body>
+</html>

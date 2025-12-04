@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add / Edit Movie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            width: 380px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border: 1px solid #3498db;
+        }
+
+        .rating-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .rating-group label {
+            margin-right: 12px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #3498db;
+            color: #fff;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #217dbb;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Add / Edit Record</h1>
+
+        <form action="/insert" method="post">
+            <!-- Hidden field for ID -->
+            <input type="hidden" name="id" th:value="${movie.id}">
+
+            <input type="text" name="name" placeholder="Enter Movie Name" th:value="${movie.name}" required>
+            <input type="text" name="description" placeholder="Enter Movie Description" th:value="${movie.description}" required>
+            <input type="text" name="imageLink" placeholder="Enter Movie Image Link" th:value="${movie.imageLink}" required>
+            <input type="text" name="trailerLink" placeholder="Enter Movie Trailer Link" th:value="${movie.trailerLink}" required>
+            <input type="text" name="genre" placeholder="Enter Movie Genre" th:value="${movie.genre}" required>
+
+            <div class="rating-group">
+                <label>Rating:</label><br>
+                <label><input type="radio" name="rating" value="1" th:checked="${movie.rating == 1}"> 1</label>
+                <label><input type="radio" name="rating" value="2" th:checked="${movie.rating == 2}"> 2</label>
+                <label><input type="radio" name="rating" value="3" th:checked="${movie.rating == 3}"> 3</label>
+                <label><input type="radio" name="rating" value="4" th:checked="${movie.rating == 4}"> 4</label>
+                <label><input type="radio" name="rating" value="5" th:checked="${movie.rating == 5}"> 5</label>
+            </div>
+
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</body>
+</html>
